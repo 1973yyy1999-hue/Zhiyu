@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>枝语</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="markdown.css">
+<script src="markdown.js" defer></script><script src="tree.js" defer></script><script src="effort.js" defer></script><script src="app.js" defer></script></head>
+<body>
+<div id="shell">
+<aside>
+  <div class="brand"><img src="mark.svg" alt="">枝语<button data-act="sidebar" data-icon="panel" title="收起侧栏  ⌘B"></button></div>
+  <button data-act="new" class="primary new"><i data-icon="plus"></i>新建对话树<kbd>⌘ N</kbd></button>
+  <div class="listtitle">我的对话树<button data-act="search" data-icon="search" title="查找  ⌘F"></button></div>
+  <div id="find" hidden><input id="query" type="search" placeholder="搜索标题与内容" autocomplete="off"></div>
+  <div id="list"></div>
+  <section class="foot">
+    <button data-act="help"><i data-icon="help"></i>使用指南</button>
+    <button data-act="settings" class="account"><span class="person" data-icon="person"></span><span id="accountText">连接中…</span><i data-icon="settings"></i></button>
+  </section>
+</aside>
+<main>
+  <header class="treeHead"><button class="collapsed" data-act="sidebar" data-icon="panel" title="显示侧栏  ⌘B"></button>
+    <h2 id="title"></h2><span id="example" hidden>示例</span>
+    <button data-act="menu" data-icon="more" class="right" title="管理对话树"></button>
+  </header>
+  <div id="viewport">
+    <div id="scene"></div>
+    <div id="empty" hidden><img src="mark.svg" alt=""><h1>从一个共同前提出发</h1><p>在右侧写下你的想法，保存或发送给 AI。<br>选中同一节点，就能从这里走向不同方向。</p></div>
+  </div>
+  <div class="tools"><button data-act="minus" data-icon="minus" title="缩小"></button><button id="percent" data-act="normal" title="恢复原始大小">100%</button><button data-act="plus" data-icon="plus" title="放大"></button><em></em><button data-icon="fit" data-act="fit" title="适应画布"></button><button data-act="locate" data-icon="locate" title="定位当前节点"></button></div>
+  <button data-act="privacy" class="privacy" title="查看隔离方式"><i data-icon="shield"></i>记忆隔离</button>
+</main>
+<div id="split" title="拖动调整宽度"></div>
+<article>
+ <header class="chatHead"><button data-act="focus" class="back" data-icon="left" title="返回画布"></button>
+ <i data-icon="branch"></i><div id="crumbs"></div>
+ <button data-act="export" data-icon="out" class="right" title="导出当前路径  ⌘E"></button>
+ <button data-act="focus" id="focus" data-icon="expand" title="聚焦对话  ⌘/"></button></header>
+ <div id="messages"></div>
+ <div id="bottom"><div class="composer">
+    <div id="context"></div>
+    <textarea id="prompt" rows="2" placeholder="输入消息…" aria-label="消息内容" autocomplete="off"></textarea>
+    <div class="actions"><button id="model" data-act="model" aria-haspopup="true"></button>
+      <button id="effort" data-act="effort" aria-haspopup="true"></button>
+      <button id="note" data-act="note" class="right" title="作为用户消息保存到当前路径，不请求 AI"><i data-icon="note"></i><span>仅保存</span></button>
+      <button data-act="send" id="send" class="primary" title="发送  ↵" data-icon="send"></button>
+    </div>
+ </div><div id="hint"></div></div>
+</article>
+</div>
+<div id="popup" hidden></div>
+<dialog id="dialog"></dialog><div id="toast" role="status" hidden></div><div id="saveError" hidden></div>
+</body></html>

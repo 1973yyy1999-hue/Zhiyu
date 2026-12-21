@@ -1,0 +1,15 @@
+forced_login_method = "chatgpt"
+history.persistence = "none"
+web_search = "disabled"
+memories.generate_memories = false
+memories.use_memories = false
+features.memories = false
+features.external_agent_memory_import = false
+features.apps = false
+features.plugins = false
+features.shell_snapshot = false
+features.shell_tool = false
+analytics.enabled = false
+feedback.enabled = false
+model_provider = "openai"
+cli_auth_credentials_store = "file"
